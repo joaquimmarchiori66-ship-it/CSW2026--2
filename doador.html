@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Doador - SolidariedadeWeb</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Menu do doador">
+            <div class="logo">Painel Doador</div>
+            <ul class="nav-links">
+                <li><a href="#" class="tab-link" data-tab="busca">Busca e Campanhas</a></li>
+                <li><a href="#" class="tab-link" data-tab="novaDoacao">Nova Doação</a></li>
+                <li><a href="#" class="tab-link" data-tab="minhasDoacoes">Minhas Doações</a></li>
+                <li><a href="#" class="tab-link" data-tab="historico">Histórico</a></li>
+                <li><a href="#" class="tab-link" data-tab="meusDados">Meus Dados</a></li>
+                <li><a href="#" id="logoutBtn">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container section-padding">
+        <section id="tab-busca" class="tab-content">
+            <h2>Busca de Necessidades e Campanhas</h2>
+            <div class="form-group">
+                <label for="searchInput">Pesquisar por item ou entidade</label>
+                <input type="text" id="searchInput" placeholder="Ex: cobertor, Associação Esperança">
+            </div>
+            <div id="needsList" class="cards-grid"></div>
+            <h3 class="mt-4">Campanhas das Entidades</h3>
+            <div id="campaignsEntListDoador" class="cards-grid"></div>
+            <h3 class="mt-4">Campanhas da Defesa Civil</h3>
+            <div id="campaignsListDoador" class="cards-grid"></div>
+        </section>
+        <section id="tab-minhasDoacoes" class="tab-content tab-hidden">
+            <h2>Minhas Doações Registradas</h2>
+            <div id="myDonationsList" class="cards-grid"></div>
+        </section>
+        <section id="tab-historico" class="tab-content tab-hidden">
+            <h2>Histórico de Doações Concluídas</h2>
+            <div id="historyList" class="cards-grid"></div>
+        </section>
+        <section id="tab-novaDoacao" class="tab-content tab-hidden">
+            <h2>Registrar Nova Doação</h2>
+            <form id="doacaoForm" class="crud-form">
+                <div class="form-group">
+                    <label for="doNeed">Necessidade atendida</label>
+                    <select id="doNeed" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="doQtd">Quantidade a doar</label>
+                    <input type="number" id="doQtd" min="1" required placeholder="Ex: 10">
+                </div>
+                <div class="form-group">
+                    <label for="doForma">Forma de entrega</label>
+                    <select id="doForma" required>
+                        <option>Entrego na entidade</option>
+                        <option>Preciso de retirada</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="doData">Data prevista</label>
+                    <input type="date" id="doData" required>
+                </div>
+                <div class="form-group">
+                    <label for="doObs">Observações</label>
+                    <textarea id="doObs" rows="3" placeholder="Horário preferido, detalhes do item"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Registrar doação</button>
+                <div id="doacaoMsg" class="error-msg" role="alert"></div>
+            </form>
+        </section>
+        <section id="tab-meusDados" class="tab-content tab-hidden">
+            <h2>Meus Dados</h2>
+            <form id="perfilDoadorForm" class="crud-form">
+                <div class="form-group">
+                    <label for="pdTelefone">Telefone</label>
+                    <input type="tel" id="pdTelefone" required placeholder="(27) 99999-9999">
+                </div>
+                <div class="form-group">
+                    <label for="pdCidade">Cidade</label>
+                    <input type="text" id="pdCidade" required placeholder="Ex: Vila Velha">
+                </div>
+                <div class="form-group">
+                    <label for="pdBairro">Bairro</label>
+                    <input type="text" id="pdBairro" required placeholder="Ex: Praia da Costa">
+                </div>
+                <button type="submit" class="btn-primary">Salvar dados</button>
+                <div id="perfilDoadorMsg" class="sucesso-msg" role="status"></div>
+            </form>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Defesa Civil - SolidariedadeWeb</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Menu da Defesa Civil">
+            <div class="logo">Painel Defesa Civil</div>
+            <ul class="nav-links">
+                <li><a href="#" class="tab-link" data-tab="abertura">Abrir Emergência</a></li>
+                <li><a href="#" class="tab-link" data-tab="painelRegiao">Situação por Região</a></li>
+                <li><a href="#" class="tab-link" data-tab="monitoramento">Monitoramento</a></li>
+                <li><a href="#" id="logoutBtn">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container section-padding">
+        <section id="tab-abertura" class="tab-content">
+            <h2>Abertura de Campanhas Emergenciais</h2>
+            <form id="campaignForm" class="crud-form">
+                <div class="form-group">
+                    <label for="campTitle">Título da emergência</label>
+                    <input type="text" id="campTitle" required placeholder="Ex: Apoio às enchentes da região sul">
+                </div>
+                <div class="form-group">
+                    <label for="campRegiao">Região afetada</label>
+                    <input type="text" id="campRegiao" required placeholder="Ex: Cariacica">
+                </div>
+                <div class="form-group">
+                    <label for="campTipo">Tipo de desastre</label>
+                    <select id="campTipo" required>
+                        <option>Enchente</option>
+                        <option>Deslizamento</option>
+                        <option>Seca</option>
+                        <option>Incêndio</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="campNivel">Nível de alerta</label>
+                    <select id="campNivel" required>
+                        <option>Atenção</option>
+                        <option selected>Alerta</option>
+                        <option>Emergência</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="campDesc">Descrição e itens prioritários</label>
+                    <textarea id="campDesc" required rows="3" placeholder="Água potável, colchões, etc."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Publicar campanha</button>
+            </form>
+            <div id="campaignsList" class="cards-grid mt-4"></div>
+        </section>
+        <section id="tab-painelRegiao" class="tab-content tab-hidden">
+            <h2>Painel de Situação por Região</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead><tr><th>Região</th><th>Tipo</th><th>Campanha</th><th>Nível</th></tr></thead>
+                    <tbody id="regionalTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section id="tab-monitoramento" class="tab-content tab-hidden">
+            <h2>Monitoramento</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Campanhas emergenciais ativas</h3>
+                    <p id="statCampanhasAtivas" class="stat-number">0</p>
+                </article>
+                <article class="card">
+                    <h3>Doações concluídas</h3>
+                    <p id="statDoacoesConcluidas" class="stat-number">0</p>
+                </article>
+            </div>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>
