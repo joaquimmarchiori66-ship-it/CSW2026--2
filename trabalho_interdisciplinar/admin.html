@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrador - SolidariedadeWeb</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Menu do administrador">
+            <div class="logo">Painel Administrador</div>
+            <ul class="nav-links">
+                <li><a href="#" class="tab-link" data-tab="moderacaoEntidades">Entidades</a></li>
+                <li><a href="#" class="tab-link" data-tab="moderacaoCampanhas">Campanhas</a></li>
+                <li><a href="#" class="tab-link" data-tab="categorias">Categorias</a></li>
+                <li><a href="#" class="tab-link" data-tab="relatorios">Relatórios</a></li>
+                <li><a href="#" id="logoutBtn">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container section-padding">
+        <section id="tab-moderacaoEntidades" class="tab-content">
+            <h2>Aprovação de Entidades</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead><tr><th>Entidade</th><th>Status</th><th>Ações</th></tr></thead>
+                    <tbody id="adminEntidadesBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section id="tab-moderacaoCampanhas" class="tab-content tab-hidden">
+            <h2>Moderação de Campanhas</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead><tr><th>Campanha</th><th>Entidade</th><th>Status</th><th>Ações</th></tr></thead>
+                    <tbody id="adminCampanhasBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section id="tab-relatorios" class="tab-content tab-hidden">
+            <h2>Relatórios Gerais</h2>
+            <div class="cards-grid">
+                <article class="card"><h3>Entidades aprovadas</h3><p id="relEntidades" class="stat-number">0</p></article>
+                <article class="card"><h3>Necessidades registradas</h3><p id="totalNecessidadesRelatorio" class="stat-number">0</p></article>
+                <article class="card"><h3>Doações registradas</h3><p id="totalDoacoesRelatorio" class="stat-number">0</p></article>
+                <article class="card"><h3>Doações concluídas</h3><p id="relConcluidas" class="stat-number">0</p></article>
+            </div>
+        </section>
+        <section id="tab-categorias" class="tab-content tab-hidden">
+            <h2>Categorias de Doação</h2>
+            <form id="categoriaForm" class="crud-form">
+                <input type="hidden" id="catId">
+                <div class="form-group">
+                    <label for="catNome">Nome da categoria</label>
+                    <input type="text" id="catNome" required placeholder="Ex: Móveis">
+                </div>
+                <button type="submit" class="btn-primary">Salvar categoria</button>
+            </form>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead><tr><th>Categoria</th><th>Ações</th></tr></thead>
+                    <tbody id="adminCategoriasBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>

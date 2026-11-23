@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel da Entidade - SolidariedadeWeb</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Menu da entidade">
+            <div class="logo">Painel Entidade</div>
+            <ul class="nav-links">
+                <li><a href="#" class="tab-link" data-tab="crud">Necessidades</a></li>
+                <li><a href="#" class="tab-link" data-tab="campanhas">Campanhas</a></li>
+                <li><a href="#" class="tab-link" data-tab="recebimento">Recebimentos</a></li>
+                <li><a href="#" class="tab-link" data-tab="perfil">Dados da Entidade</a></li>
+                <li><a href="#" id="logoutBtn">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container section-padding">
+        <div id="grupoEntidadeSelect" class="form-group entidade-select">
+            <label for="entidadeSelect">Entidade em atendimento</label>
+            <select id="entidadeSelect"></select>
+        </div>
+        <p id="entidadeAviso" class="aviso" role="status"></p>
+
+        <section id="tab-crud" class="tab-content">
+            <h2>Gerenciamento de Necessidades</h2>
+            <form id="needForm" class="crud-form">
+                <input type="hidden" id="needId">
+                <div class="form-group">
+                    <label for="itemTitle">Item solicitado</label>
+                    <input type="text" id="itemTitle" required placeholder="Ex: Arroz 5kg">
+                </div>
+                <div class="form-group">
+                    <label for="itemQty">Quantidade necessária</label>
+                    <input type="number" id="itemQty" min="1" required placeholder="Ex: 50">
+                </div>
+                <div class="form-group">
+                    <label for="itemCategoria">Categoria</label>
+                    <select id="itemCategoria" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="itemPrioridade">Prioridade</label>
+                    <select id="itemPrioridade" required>
+                        <option>Baixa</option>
+                        <option selected>Média</option>
+                        <option>Alta</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="itemPrazo">Prazo para receber</label>
+                    <input type="date" id="itemPrazo" required>
+                </div>
+                <button type="submit" class="btn-primary">Salvar necessidade</button>
+            </form>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead><tr><th>Item</th><th>Categoria</th><th>Quantidade</th><th>Prioridade</th><th>Prazo</th><th>Ações</th></tr></thead>
+                    <tbody id="needsTableBody"></tbody>
+                </table>
+            </div>
+            <div id="novaEntidadeSecao">
+            <h3 class="mt-4">Cadastrar nova entidade</h3>
+            <form id="novaEntidadeForm" class="crud-form">
+                <div class="form-group">
+                    <label for="novaEntidadeNome">Nome da entidade</label>
+                    <input type="text" id="novaEntidadeNome" required placeholder="Ex: Abrigo Novo Dia">
+                </div>
+                <button type="submit" class="btn-primary">Enviar para aprovação</button>
+            </form>
+            </div>
+        </section>
+
+        <section id="tab-campanhas" class="tab-content tab-hidden">
+            <h2>Divulgação de Campanhas</h2>
+            <form id="entCampaignForm" class="crud-form">
+                <div class="form-group">
+                    <label for="entCampTitle">Título da campanha</label>
+                    <input type="text" id="entCampTitle" required placeholder="Ex: Campanha do Agasalho 2026">
+                </div>
+                <div class="form-group">
+                    <label for="entCampTipo">Tipo de campanha</label>
+                    <select id="entCampTipo" required>
+                        <option>Arrecadação permanente</option>
+                        <option>Evento solidário</option>
+                        <option>Mutirão</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="entCampFim">Encerramento</label>
+                    <input type="date" id="entCampFim" required>
+                </div>
+                <div class="form-group">
+                    <label for="entCampDesc">Descrição</label>
+                    <textarea id="entCampDesc" required rows="3" placeholder="Detalhes da arrecadação"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Enviar para aprovação</button>
+            </form>
+            <div id="entCampList" class="cards-grid mt-4"></div>
+        </section>
+
+        <section id="tab-recebimento" class="tab-content tab-hidden">
+            <h2>Confirmação de Recebimento</h2>
+            <p>Confirme as doações entregues à sua entidade para atualizar o histórico do doador.</p>
+            <div id="recebimentoList" class="cards-grid mt-4"></div>
+        </section>
+        <section id="tab-perfil" class="tab-content tab-hidden">
+            <h2>Dados da Entidade</h2>
+            <form id="entidadePerfilForm" class="crud-form">
+                <div class="form-group">
+                    <label for="entTelefone">Telefone</label>
+                    <input type="tel" id="entTelefone" required placeholder="(27) 3333-3333">
+                </div>
+                <div class="form-group">
+                    <label for="entEndereco">Endereço para entrega</label>
+                    <input type="text" id="entEndereco" required placeholder="Rua, número, bairro">
+                </div>
+                <div class="form-group">
+                    <label for="entCidade">Cidade</label>
+                    <input type="text" id="entCidade" required placeholder="Ex: Vila Velha">
+                </div>
+                <div class="form-group">
+                    <label for="entDescricao">Sobre a entidade</label>
+                    <textarea id="entDescricao" required rows="3" placeholder="Quem vocês atendem e como ajudam"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Salvar dados</button>
+                <div id="perfilEntidadeMsg" class="sucesso-msg" role="status"></div>
+            </form>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>

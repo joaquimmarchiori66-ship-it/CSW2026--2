@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Web de Doações e Solidariedade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar" aria-label="Menu principal">
+            <div class="logo"><img src="images/logo.svg" alt="Logotipo da SolidariedadeWeb: um coração verde" class="logo-img">SolidariedadeWeb</div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#destaques">Destaques</a></li>
+                <li><a href="#projetos">Projetos Sociais</a></li>
+                <li><a href="#login" class="btn-login-nav">Acessar Sistema</a></li>
+                <li><a href="#cadastro">Criar Conta</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Conectando quem quer ajudar a quem mais precisa</h1>
+                <p>Uma plataforma simples, transparente e segura para doações e apoio em emergências sociais e ambientais.</p>
+                <a href="#login" class="btn-primary">Fazer Login / Entrar</a>
+            </div>
+        </section>
+        <section id="sobre" class="container section-padding">
+            <h2>Como Funciona</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Para Cidadãos</h3>
+                    <p>Encontre entidades aprovadas, veja necessidades urgentes e registre intenções de doação com acompanhamento transparente.</p>
+                </article>
+                <article class="card">
+                    <h3>Para Entidades</h3>
+                    <p>Cadastre sua instituição, aguarde a aprovação, divulgue necessidades e confirme o recebimento das doações.</p>
+                </article>
+                <article class="card">
+                    <h3>Para Defesa Civil</h3>
+                    <p>Abra campanhas emergenciais e acompanhe a situação por região em tempo real.</p>
+                </article>
+            </div>
+        </section>
+        <section id="destaques" class="bg-light section-padding">
+            <div class="container">
+                <h2>Entidades e Campanhas em Destaque</h2>
+                <div class="cards-grid">
+                    <article class="card">
+                        <img src="images/agasalho.svg" alt="Ilustração de um agasalho laranja" class="card-img">
+                        <h3>Associação Esperança</h3>
+                        <p>Entidade parceira que recebe agasalhos, cobertores e alimentos.</p>
+                    </article>
+                    <article class="card">
+                        <img src="images/enchente.svg" alt="Ilustração de casas atingidas por uma enchente" class="card-img">
+                        <h3>Apoio às Vítimas de Enchentes</h3>
+                        <p>Campanha emergencial da Defesa Civil por água potável, alimentos e produtos de higiene.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="projetos" class="container section-padding">
+            <h2>Projetos Sociais e Coleta de Resíduos</h2>
+            <p>Iniciativas permanentes voltadas à sustentabilidade, à reciclagem solidária e ao apoio comunitário.</p>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <img src="images/reciclagem.svg" alt="Ilustração de uma lixeira de reciclagem verde" class="card-img">
+                    <h3>EcoSolidariedade</h3>
+                    <p>Coleta seletiva de materiais recicláveis transformados em recursos para cestas básicas.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Inverno Quente</h3>
+                    <p>Arrecadação contínua de cobertores e agasalhos para distribuição em abrigos municipais.</p>
+                </article>
+                <article class="project-card">
+                    <h3>Óleo Solidário</h3>
+                    <p>Pontos de coleta de óleo de cozinha usado, que vira sabão em oficinas comunitárias.</p>
+                </article>
+            </div>
+        </section>
+        <section id="login" class="bg-light section-padding">
+            <div class="login-section">
+                <h2>Acesso ao Sistema</h2>
+                <p>Utilize suas credenciais para entrar na plataforma.</p>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Usuário</label>
+                        <input type="text" id="username" required autocomplete="username" placeholder="Digite seu usuário">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input type="password" id="password" required autocomplete="current-password" placeholder="Digite sua senha">
+                    </div>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                    <div id="loginError" class="error-msg" role="alert"></div>
+                </form>
+                <p class="mt-2">Ainda não tem conta? <a href="#cadastro">Criar conta</a></p>
+            </div>
+        </section>
+        <section id="cadastro" class="section-padding">
+            <div class="login-section">
+                <h2>Criar Conta</h2>
+                <p>Cadastre-se como doador ou como entidade. Contas de Defesa Civil e administrador são criadas pela plataforma.</p>
+                <form id="cadastroForm" class="login-form">
+                    <div class="form-group">
+                        <label for="cadNome">Nome completo</label>
+                        <input type="text" id="cadNome" required autocomplete="name" placeholder="Digite seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="cadPerfil">Tipo de conta</label>
+                        <select id="cadPerfil" required>
+                            <option value="doador">Doador (cidadão)</option>
+                            <option value="entidade">Entidade</option>
+                        </select>
+                    </div>
+                    <div id="grupoEntidade" class="form-group tab-hidden">
+                        <label for="cadEntidade">Nome da entidade</label>
+                        <input type="text" id="cadEntidade" placeholder="Ex: Abrigo Novo Dia">
+                    </div>
+                    <div class="form-group">
+                        <label for="cadUsuario">Usuário</label>
+                        <input type="text" id="cadUsuario" required minlength="4" autocomplete="username" placeholder="Mínimo de 4 caracteres">
+                    </div>
+                    <div class="form-group">
+                        <label for="cadSenha">Senha</label>
+                        <input type="password" id="cadSenha" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres">
+                    </div>
+                    <div class="form-group">
+                        <label for="cadConfirmar">Confirmar senha</label>
+                        <input type="password" id="cadConfirmar" required minlength="6" autocomplete="new-password" placeholder="Repita a senha">
+                    </div>
+                    <button type="submit" class="btn-primary">Criar conta</button>
+                    <div id="cadastroMsg" class="error-msg" role="alert"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Plataforma Web de Doações e Solidariedade. Projeto acadêmico.</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
