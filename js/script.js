@@ -38,124 +38,63 @@ function obterCategorias() {
     return ler("categorias");
 }
 
-// CADASTRO AUTOMÁTICO DE NECESSIDADES
+// NECESSIDADES FICTÍCIAS PARA DEMONSTRAÇÃO
 
 function inicializarNecessidades() {
-    const chave = "necessidadesDemoV1";
+    if (localStorage.getItem("necessidadesDemoV1") === "1") return;
 
-    if (localStorage.getItem(chave) === "1") {
-        return;
-    }
-
-    const entidades = obterEntidades();
-
-    const entidade = entidades.find(function (e) {
+    const entidade = obterEntidades().find(function (e) {
         return e.id === 1 && e.status === "Aprovada";
     });
 
     if (!entidade) return;
 
-    const necessidades = ler("needs");
-
     const exemplos = [
-        {
-            title: "Cestas básicas",
-            categoria: "Alimentos",
-            qty: 50,
-            prioridade: "Alta"
-        },
-        {
-            title: "Leite em pó",
-            categoria: "Alimentos",
-            qty: 30,
-            prioridade: "Alta"
-        },
-        {
-            title: "Arroz e feijão",
-            categoria: "Alimentos",
-            qty: 100,
-            prioridade: "Alta"
-        },
-        {
-            title: "Roupas infantis",
-            categoria: "Roupas",
-            qty: 40,
-            prioridade: "Média"
-        },
-        {
-            title: "Agasalhos",
-            categoria: "Roupas",
-            qty: 60,
-            prioridade: "Média"
-        },
-        {
-            title: "Tênis e sapatos",
-            categoria: "Calçados",
-            qty: 25,
-            prioridade: "Média"
-        },
-        {
-            title: "Kits de higiene pessoal",
-            categoria: "Higiene",
-            qty: 50,
-            prioridade: "Alta"
-        },
-        {
-            title: "Fraldas descartáveis",
-            categoria: "Higiene",
-            qty: 80,
-            prioridade: "Alta"
-        },
-        {
-            title: "Cobertores",
-            categoria: "Cobertores",
-            qty: 40,
-            prioridade: "Alta"
-        },
-        {
-            title: "Mochilas escolares",
-            categoria: "Material escolar",
-            qty: 25,
-            prioridade: "Média"
-        },
-        {
-            title: "Cadernos e lápis",
-            categoria: "Material escolar",
-            qty: 60,
-            prioridade: "Média"
-        }
+        ["Cestas básicas", "Alimentos", 50, "Alta"],
+        ["Leite em pó", "Alimentos", 30, "Alta"],
+        ["Arroz e feijão", "Alimentos", 100, "Alta"],
+        ["Roupas infantis", "Roupas", 40, "Média"],
+        ["Agasalhos", "Roupas", 60, "Média"],
+        ["Tênis e sapatos", "Calçados", 25, "Média"],
+        ["Kits de higiene pessoal", "Higiene", 50, "Alta"],
+        ["Fraldas descartáveis", "Higiene", 80, "Alta"],
+        ["Cobertores", "Cobertores", 40, "Alta"],
+        ["Mochilas escolares", "Material escolar", 25, "Média"],
+        ["Cadernos e lápis", "Material escolar", 60, "Média"]
     ];
 
-    exemplos.forEach(function (item, index) {
-        const existe = necessidades.some(function (n) {
-            return n.title === item.title &&
-                   n.entidadeId === entidade.id;
+    const lista = ler("needs");
+
+    let id = Math.max(
+        Date.now(),
+        ...lista.map(function (n) {
+            return Number(n.id) || 0;
+        })
+    );
+
+    exemplos.forEach(function (item) {
+        const existe = lista.some(function (n) {
+            return n.entidadeId === entidade.id &&
+                   n.title.toLowerCase() === item[0].toLowerCase();
         });
 
         if (!existe) {
-            let id = Date.now() + index;
-
-            while (necessidades.some(function (n) {
-                return n.id === id;
-            })) {
-                id++;
-            }
-
-            necessidades.push({
-                id: id,
+            lista.push({
+                id: ++id,
                 entidadeId: entidade.id,
                 entidade: entidade.nome,
-                title: item.title,
-                categoria: item.categoria,
-                qty: item.qty,
-                prioridade: item.prioridade,
+                title: item[0],
+                categoria: item[1],
+                qty: item[2],
+                prioridade: item[3],
                 prazo: ""
             });
         }
     });
 
-    gravar("needs", necessidades);
-    localStorage.setItem(chave, "1");
+    gravar("needs", lista);
+
+    localStorage.setItem("necessidadesDemoV1", "1");
 }
 
 function lerPerfis() {
@@ -171,7 +110,11 @@ function mostrarAba(nome) {
         aba.classList.add("tab-hidden");
     });
 
-    document.getElementById("tab-" + nome).classList.remove("tab-hidden");
+    const aba = document.getElementById("tab-" + nome);
+
+    if (aba) {
+        aba.classList.remove("tab-hidden");
+    }
 }
 
 function preencherSelect(id, opcoes) {
@@ -201,6 +144,7 @@ function preencherSelect(id, opcoes) {
 
 function entidadeAtual() {
     const id = Number(sessionStorage.getItem("entidadeAtual"));
+
     const lista = obterEntidades();
 
     return lista.find(function (e) {
@@ -212,6 +156,7 @@ function criarElemento(tag, classe, texto) {
     const el = document.createElement(tag);
 
     if (classe) el.className = classe;
+
     if (texto !== undefined) el.textContent = texto;
 
     return el;
@@ -221,6 +166,7 @@ function criarBotao(classe, texto, acao) {
     const b = criarElemento("button", classe, texto);
 
     b.type = "button";
+
     b.addEventListener("click", acao);
 
     return b;
@@ -319,11 +265,13 @@ function preencherTabela(idCorpo, itens, colunas, mensagemVazia, montar) {
 
     if (itens.length === 0) {
         const tr = document.createElement("tr");
+
         const td = criarElemento("td", "", mensagemVazia);
 
         td.colSpan = colunas;
 
         tr.appendChild(td);
+
         corpo.appendChild(tr);
 
         return;
@@ -335,6 +283,20 @@ function preencherTabela(idCorpo, itens, colunas, mensagemVazia, montar) {
 }
 
 // PAINEL DO DOADOR
+
+function necessidadesDisponiveis() {
+    const aprovadas = obterEntidades()
+        .filter(function (e) {
+            return e.status === "Aprovada";
+        })
+        .map(function (e) {
+            return e.id;
+        });
+
+    return ler("needs").filter(function (n) {
+        return aprovadas.includes(n.entidadeId);
+    });
+}
 
 function renderDoadorBusca(filtro) {
     const termo = filtro.toLowerCase();
@@ -364,20 +326,6 @@ function renderDoadorBusca(filtro) {
             });
         }
     );
-}
-
-function necessidadesDisponiveis() {
-    const aprovadas = obterEntidades()
-        .filter(function (e) {
-            return e.status === "Aprovada";
-        })
-        .map(function (e) {
-            return e.id;
-        });
-
-    return ler("needs").filter(function (n) {
-        return aprovadas.includes(n.entidadeId);
-    });
 }
 
 function renderNovaDoacaoSelect() {
@@ -498,6 +446,7 @@ function renderEntidadeSelect() {
         );
 
         opcao.value = e.id;
+
         opcao.selected = e.id === atual.id;
 
         select.appendChild(opcao);
@@ -543,7 +492,7 @@ function renderPerfilEntidade() {
     document.getElementById("entDescricao").value = e.descricao || "";
 }
 
-// CRUD - LISTAR NECESSIDADES
+// CRUD - LISTAR
 
 function loadNeeds() {
     const e = entidadeAtual();
@@ -577,7 +526,7 @@ function loadNeeds() {
     );
 }
 
-// CRUD - EDITAR NECESSIDADES
+// CRUD - EDITAR
 
 function editNeed(id) {
     const item = ler("needs").find(function (n) {
@@ -597,7 +546,7 @@ function editNeed(id) {
     document.getElementById("itemTitle").focus();
 }
 
-// CRUD - EXCLUIR NECESSIDADES
+// CRUD - EXCLUIR
 
 function deleteNeed(id) {
     if (!window.confirm("Excluir esta necessidade?")) return;
@@ -713,6 +662,8 @@ function alterarStatusEntidade(id, status) {
     inicializarNecessidades();
 
     renderAdminEntidades();
+
+    atualizarRelatoriosAdmin();
 }
 
 function renderAdminEntidades() {
@@ -812,6 +763,7 @@ function renderAdminCategorias() {
 
 function atualizarRelatoriosAdmin() {
     const pendentes = ler("minhasDoacoes").length;
+
     const concluidas = ler("historicoDoacoes").length;
 
     document.getElementById("relEntidades").textContent =
@@ -866,9 +818,6 @@ function renderEstatisticasDefesaCivil() {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Cadastra as necessidades de demonstração
-    inicializarNecessidades();
-
     const paginasProtegidas = [
         "doador",
         "entidade",
@@ -906,26 +855,42 @@ document.addEventListener("DOMContentLoaded", function () {
             e.preventDefault();
 
             const user = document.getElementById("username").value.trim();
-            const pass = document.getElementById("password").value.trim();
+
+            const pass = document.getElementById("password").value;
 
             const registrada = ler("usuarios").find(function (u) {
                 return u.usuario === user && u.senha === pass;
             });
 
             if (contas[user] !== undefined && contas[user] === pass) {
+
                 sessionStorage.setItem("usuarioLogado", user);
+
                 sessionStorage.setItem("usuarioId", user);
+
                 sessionStorage.removeItem("entidadeFixa");
+
+                if (user === "entidade") {
+                    sessionStorage.setItem("entidadeAtual", "1");
+                }
 
                 window.location.href = user + ".html";
 
             } else if (registrada) {
+
                 sessionStorage.setItem("usuarioLogado", registrada.perfil);
+
                 sessionStorage.setItem("usuarioId", registrada.usuario);
 
                 if (registrada.perfil === "entidade") {
-                    sessionStorage.setItem("entidadeAtual", registrada.entidadeId);
+
+                    sessionStorage.setItem(
+                        "entidadeAtual",
+                        registrada.entidadeId
+                    );
+
                     sessionStorage.setItem("entidadeFixa", "1");
+
                 } else {
                     sessionStorage.removeItem("entidadeFixa");
                 }
@@ -933,6 +898,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 window.location.href = registrada.perfil + ".html";
 
             } else {
+
                 document.getElementById("loginError").textContent =
                     "Usuário ou senha inválidos.";
             }
@@ -944,33 +910,60 @@ document.addEventListener("DOMContentLoaded", function () {
     const cadastroForm = document.getElementById("cadastroForm");
 
     if (cadastroForm) {
+
         const perfilSelect = document.getElementById("cadPerfil");
+
         const grupoEntidade = document.getElementById("grupoEntidade");
+
         const campoEntidade = document.getElementById("cadEntidade");
+
         const mensagem = document.getElementById("cadastroMsg");
 
         perfilSelect.addEventListener("change", function () {
+
             const ehEntidade = perfilSelect.value === "entidade";
 
-            grupoEntidade.classList.toggle("tab-hidden", !ehEntidade);
+            grupoEntidade.classList.toggle(
+                "tab-hidden",
+                !ehEntidade
+            );
+
             campoEntidade.required = ehEntidade;
         });
 
         cadastroForm.addEventListener("submit", function (e) {
+
             e.preventDefault();
 
             const nome = document.getElementById("cadNome").value.trim();
+
             const perfil = perfilSelect.value;
-            const usuarioNovo = document.getElementById("cadUsuario").value.trim();
-            const senha = document.getElementById("cadSenha").value;
-            const confirmar = document.getElementById("cadConfirmar").value;
+
+            const usuarioNovo =
+                document.getElementById("cadUsuario").value.trim();
+
+            const senha =
+                document.getElementById("cadSenha").value;
+
+            const confirmar =
+                document.getElementById("cadConfirmar").value;
+
             const usuarios = ler("usuarios");
 
             mensagem.className = "error-msg";
 
-            if (senha !== confirmar) {
+            if (!nome || !usuarioNovo || !senha || !perfil) {
+
                 mensagem.textContent =
-                    "As senhas não são iguais. Digite a mesma senha nos dois campos.";
+                    "Preencha todos os campos obrigatórios.";
+
+                return;
+            }
+
+            if (senha !== confirmar) {
+
+                mensagem.textContent =
+                    "As senhas não são iguais.";
 
                 return;
             }
@@ -997,6 +990,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Conta criada! Entre com seu usuário e senha no formulário de acesso.";
 
             if (perfil === "entidade") {
+
                 const entidades = obterEntidades();
 
                 const entidade = {
@@ -1026,6 +1020,7 @@ document.addEventListener("DOMContentLoaded", function () {
             campoEntidade.required = false;
 
             mensagem.className = "sucesso-msg";
+
             mensagem.textContent = texto;
         });
     }
@@ -1035,12 +1030,18 @@ document.addEventListener("DOMContentLoaded", function () {
     const logoutBtn = document.getElementById("logoutBtn");
 
     if (logoutBtn) {
+
         logoutBtn.addEventListener("click", function (e) {
+
             e.preventDefault();
 
             sessionStorage.removeItem("usuarioLogado");
+
             sessionStorage.removeItem("usuarioId");
+
             sessionStorage.removeItem("entidadeFixa");
+
+            sessionStorage.removeItem("entidadeAtual");
 
             window.location.href = "index.html";
         });
@@ -1049,7 +1050,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // NAVEGAÇÃO ENTRE ABAS
 
     document.querySelectorAll(".tab-link").forEach(function (link) {
+
         link.addEventListener("click", function (e) {
+
             e.preventDefault();
 
             mostrarAba(link.dataset.tab);
@@ -1060,11 +1063,16 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // CADASTRO AUTOMÁTICO DAS NECESSIDADES
+
+    inicializarNecessidades();
+
     // FUNCIONALIDADES DO DOADOR
 
     if (document.getElementById("needsList")) {
 
         renderDoadorBusca("");
+
         renderDoadorCampanhasEntidades();
 
         renderCampanhasDefesaCivil(
@@ -1073,33 +1081,37 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         renderMinhasDoacoes();
+
         renderHistoricoDoacoes();
+
         renderNovaDoacaoSelect();
 
         const campoData = document.getElementById("doData");
 
         const hoje = new Date();
 
-        const ano = hoje.getFullYear();
-        const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-        const dia = String(hoje.getDate()).padStart(2, "0");
-
-        campoData.min = ano + "-" + mes + "-" + dia;
+        campoData.min =
+            hoje.getFullYear() + "-" +
+            String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
+            String(hoje.getDate()).padStart(2, "0");
 
         // REGISTRAR NOVA DOAÇÃO
 
         document.getElementById("doacaoForm").addEventListener("submit", function (e) {
+
             e.preventDefault();
 
             const mensagem = document.getElementById("doacaoMsg");
 
             const need = necessidadesDisponiveis().find(function (n) {
+
                 return n.id === Number(
                     document.getElementById("doNeed").value
                 );
             });
 
             if (!need) {
+
                 mensagem.textContent =
                     "Selecione uma necessidade disponível.";
 
@@ -1111,13 +1123,15 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             if (!Number.isInteger(quantidade) || quantidade <= 0) {
+
                 mensagem.textContent =
-                    "Informe uma quantidade inteira maior que zero.";
+                    "Informe uma quantidade válida.";
 
                 return;
             }
 
             if (!campoData.value || campoData.value < campoData.min) {
+
                 mensagem.textContent =
                     "Informe uma data válida para a entrega.";
 
@@ -1145,6 +1159,7 @@ document.addEventListener("DOMContentLoaded", function () {
             this.reset();
 
             renderNovaDoacaoSelect();
+
             renderMinhasDoacoes();
 
             mostrarAba("minhasDoacoes");
@@ -1167,6 +1182,7 @@ document.addEventListener("DOMContentLoaded", function () {
             perfilSalvo.bairro || "";
 
         document.getElementById("perfilDoadorForm").addEventListener("submit", function (e) {
+
             e.preventDefault();
 
             const perfis = lerPerfis();
@@ -1177,13 +1193,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 bairro: document.getElementById("pdBairro").value.trim()
             };
 
-            localStorage.setItem("perfis", JSON.stringify(perfis));
+            localStorage.setItem(
+                "perfis",
+                JSON.stringify(perfis)
+            );
 
             document.getElementById("perfilDoadorMsg").textContent =
                 "Dados salvos com sucesso.";
         });
 
         document.getElementById("searchInput").addEventListener("input", function () {
+
             renderDoadorBusca(this.value);
         });
     }
@@ -1193,6 +1213,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("entidadeSelect")) {
 
         if (sessionStorage.getItem("entidadeFixa")) {
+
             document.getElementById("grupoEntidadeSelect")
                 .classList.add("tab-hidden");
 
@@ -1203,9 +1224,11 @@ document.addEventListener("DOMContentLoaded", function () {
         renderPainelEntidade();
 
         document.getElementById("entidadeSelect").addEventListener("change", function () {
+
             sessionStorage.setItem("entidadeAtual", this.value);
 
             document.getElementById("needForm").reset();
+
             document.getElementById("needId").value = "";
 
             renderPainelEntidade();
@@ -1214,9 +1237,11 @@ document.addEventListener("DOMContentLoaded", function () {
         // CADASTRAR NOVA ENTIDADE
 
         document.getElementById("novaEntidadeForm").addEventListener("submit", function (e) {
+
             e.preventDefault();
 
-            const nome = document.getElementById("novaEntidadeNome").value.trim();
+            const nome =
+                document.getElementById("novaEntidadeNome").value.trim();
 
             const lista = obterEntidades();
 
@@ -1234,16 +1259,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
             this.reset();
 
+            document.getElementById("needForm").reset();
+
+            document.getElementById("needId").value = "";
+
             renderPainelEntidade();
         });
 
-        // CRUD - CRIAR E ATUALIZAR NECESSIDADES
+        // CRUD - CRIAR E ATUALIZAR
 
         document.getElementById("needForm").addEventListener("submit", function (e) {
+
             e.preventDefault();
 
             if (!entidadeAprovada()) {
+
                 renderAviso();
+
                 return;
             }
 
@@ -1265,7 +1297,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 !Number.isInteger(dados.qty) ||
                 dados.qty <= 0) {
 
-                alert("Informe uma necessidade e uma quantidade inteira válida.");
+                alert("Informe uma necessidade e uma quantidade válida.");
 
                 return;
             }
@@ -1273,19 +1305,24 @@ document.addEventListener("DOMContentLoaded", function () {
             const lista = ler("needs");
 
             if (id) {
+
                 const item = lista.find(function (n) {
+
                     return n.id === id &&
                            n.entidadeId === entidade.id;
                 });
 
                 if (!item) {
+
                     alert("Necessidade não encontrada.");
+
                     return;
                 }
 
                 Object.assign(item, dados);
 
             } else {
+
                 let novoId = Date.now();
 
                 while (lista.some(function (n) {
@@ -1313,11 +1350,13 @@ document.addEventListener("DOMContentLoaded", function () {
         // PERFIL DA ENTIDADE
 
         document.getElementById("entidadePerfilForm").addEventListener("submit", function (e) {
+
             e.preventDefault();
 
             const lista = obterEntidades();
 
             const atual = lista.find(function (x) {
+
                 return x.id === entidadeAtual().id;
             });
 
@@ -1342,14 +1381,18 @@ document.addEventListener("DOMContentLoaded", function () {
         // CAMPANHAS DA ENTIDADE
 
         document.getElementById("entCampaignForm").addEventListener("submit", function (e) {
+
             e.preventDefault();
 
             if (!entidadeAprovada()) {
+
                 renderAviso();
+
                 return;
             }
 
             const entidade = entidadeAtual();
+
             const lista = ler("entCamps");
 
             lista.push({
@@ -1381,9 +1424,11 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         renderPainelRegional();
+
         renderEstatisticasDefesaCivil();
 
         document.getElementById("campaignForm").addEventListener("submit", function (e) {
+
             e.preventDefault();
 
             const lista = ler("campaignsDC");
@@ -1407,6 +1452,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             renderPainelRegional();
+
             renderEstatisticasDefesaCivil();
         });
     }
@@ -1416,11 +1462,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("adminEntidadesBody")) {
 
         renderAdminEntidades();
+
         renderAdminCampanhas();
+
         renderAdminCategorias();
+
         atualizarRelatoriosAdmin();
 
         document.getElementById("categoriaForm").addEventListener("submit", function (e) {
+
             e.preventDefault();
 
             const id = Number(
@@ -1433,11 +1483,14 @@ document.addEventListener("DOMContentLoaded", function () {
             const lista = obterCategorias();
 
             if (!nome) {
+
                 alert("Informe o nome da categoria.");
+
                 return;
             }
 
             if (id) {
+
                 const categoria = lista.find(function (c) {
                     return c.id === id;
                 });
@@ -1447,6 +1500,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 categoria.nome = nome;
 
             } else {
+
                 lista.push({
                     id: Date.now(),
                     nome: nome
@@ -1463,10 +1517,15 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         document.querySelectorAll(".tab-link").forEach(function (link) {
+
             link.addEventListener("click", function () {
+
                 renderAdminEntidades();
+
                 renderAdminCampanhas();
+
                 renderAdminCategorias();
+
                 atualizarRelatoriosAdmin();
             });
         });
