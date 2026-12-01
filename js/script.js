@@ -38,8 +38,6 @@ function obterCategorias() {
     return ler("categorias");
 }
 
-// NECESSIDADES FICTÍCIAS PARA DEMONSTRAÇÃO
-
 function inicializarNecessidades() {
     if (localStorage.getItem("necessidadesDemoV1") === "1") return;
 
@@ -282,8 +280,6 @@ function preencherTabela(idCorpo, itens, colunas, mensagemVazia, montar) {
     });
 }
 
-// PAINEL DO DOADOR
-
 function necessidadesDisponiveis() {
     const aprovadas = obterEntidades()
         .filter(function (e) {
@@ -427,8 +423,6 @@ function renderCampanhasDefesaCivil(idContainer, mensagemVazia) {
     );
 }
 
-// PAINEL DA ENTIDADE
-
 function renderEntidadeSelect() {
     const select = document.getElementById("entidadeSelect");
 
@@ -492,8 +486,6 @@ function renderPerfilEntidade() {
     document.getElementById("entDescricao").value = e.descricao || "";
 }
 
-// CRUD - LISTAR
-
 function loadNeeds() {
     const e = entidadeAtual();
 
@@ -526,8 +518,6 @@ function loadNeeds() {
     );
 }
 
-// CRUD - EDITAR
-
 function editNeed(id) {
     const item = ler("needs").find(function (n) {
         return n.id === id &&
@@ -545,8 +535,6 @@ function editNeed(id) {
 
     document.getElementById("itemTitle").focus();
 }
-
-// CRUD - EXCLUIR
 
 function deleteNeed(id) {
     if (!window.confirm("Excluir esta necessidade?")) return;
@@ -643,8 +631,6 @@ function renderPainelEntidade() {
     loadEntCampaigns();
     renderRecebimentoEntidade();
 }
-
-// PAINEL ADMINISTRADOR
 
 function alterarStatusEntidade(id, status) {
     const lista = obterEntidades();
@@ -781,8 +767,6 @@ function atualizarRelatoriosAdmin() {
         concluidas;
 }
 
-// PAINEL DEFESA CIVIL
-
 function renderPainelRegional() {
     preencherTabela(
         "regionalTableBody",
@@ -814,8 +798,6 @@ function renderEstatisticasDefesaCivil() {
         ler("historicoDoacoes").length;
 }
 
-// INICIALIZAÇÃO DO SISTEMA
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const paginasProtegidas = [
@@ -837,16 +819,12 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // CONTAS DE DEMONSTRAÇÃO
-
     const contas = {
         doador: "doa#2026",
         entidade: "ent!2026",
         defesacivil: "dc$-2026",
         admin: "adm@2026"
     };
-
-    // LOGIN
 
     const loginForm = document.getElementById("loginForm");
 
@@ -904,8 +882,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-
-    // CADASTRO DE USUÁRIOS
 
     const cadastroForm = document.getElementById("cadastroForm");
 
@@ -1025,8 +1001,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // LOGOUT
-
     const logoutBtn = document.getElementById("logoutBtn");
 
     if (logoutBtn) {
@@ -1047,8 +1021,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // NAVEGAÇÃO ENTRE ABAS
-
     document.querySelectorAll(".tab-link").forEach(function (link) {
 
         link.addEventListener("click", function (e) {
@@ -1063,11 +1035,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // CADASTRO AUTOMÁTICO DAS NECESSIDADES
-
     inicializarNecessidades();
-
-    // FUNCIONALIDADES DO DOADOR
 
     if (document.getElementById("needsList")) {
 
@@ -1094,8 +1062,6 @@ document.addEventListener("DOMContentLoaded", function () {
             hoje.getFullYear() + "-" +
             String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
             String(hoje.getDate()).padStart(2, "0");
-
-        // REGISTRAR NOVA DOAÇÃO
 
         document.getElementById("doacaoForm").addEventListener("submit", function (e) {
 
@@ -1165,8 +1131,6 @@ document.addEventListener("DOMContentLoaded", function () {
             mostrarAba("minhasDoacoes");
         });
 
-        // PERFIL DO DOADOR
-
         const chaveUsuario =
             sessionStorage.getItem("usuarioId") || "doador";
 
@@ -1208,8 +1172,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // FUNCIONALIDADES DA ENTIDADE
-
     if (document.getElementById("entidadeSelect")) {
 
         if (sessionStorage.getItem("entidadeFixa")) {
@@ -1233,8 +1195,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             renderPainelEntidade();
         });
-
-        // CADASTRAR NOVA ENTIDADE
 
         document.getElementById("novaEntidadeForm").addEventListener("submit", function (e) {
 
@@ -1265,8 +1225,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             renderPainelEntidade();
         });
-
-        // CRUD - CRIAR E ATUALIZAR
 
         document.getElementById("needForm").addEventListener("submit", function (e) {
 
@@ -1347,8 +1305,6 @@ document.addEventListener("DOMContentLoaded", function () {
             loadNeeds();
         });
 
-        // PERFIL DA ENTIDADE
-
         document.getElementById("entidadePerfilForm").addEventListener("submit", function (e) {
 
             e.preventDefault();
@@ -1377,8 +1333,6 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("perfilEntidadeMsg").textContent =
                 "Dados salvos com sucesso.";
         });
-
-        // CAMPANHAS DA ENTIDADE
 
         document.getElementById("entCampaignForm").addEventListener("submit", function (e) {
 
@@ -1413,8 +1367,6 @@ document.addEventListener("DOMContentLoaded", function () {
             loadEntCampaigns();
         });
     }
-
-    // FUNCIONALIDADES DA DEFESA CIVIL
 
     if (document.getElementById("campaignForm")) {
 
@@ -1456,8 +1408,6 @@ document.addEventListener("DOMContentLoaded", function () {
             renderEstatisticasDefesaCivil();
         });
     }
-
-    // FUNCIONALIDADES DO ADMINISTRADOR
 
     if (document.getElementById("adminEntidadesBody")) {
 
